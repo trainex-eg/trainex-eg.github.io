@@ -1275,9 +1275,9 @@
                     <span class="text-[#3A1B24] dark:text-white">${t.heroTitle1}</span>
                     <span class="text-[#8B1E3F] dark:text-[#E3C16F] mx-1">${t.heroTitle2}</span>
                 `;
-                document.getElementById('hero-subtitle-text').textContent = t.heroSubtitle;
+                document.getElementById('hero-subtitle-text').textContent = t.heroSubtitle.replace(/\d+/, categories.length);
                 globalSearchInput.placeholder = t.searchPlaceholder;
-                document.getElementById('stat-cats-label').textContent = t.statCats;
+                document.getElementById('stat-cats-label').textContent = t.statCats.replace(/\d+/, categories.length);
                 document.getElementById('stat-entities-label').textContent = t.statEntities;
                 document.getElementById('stat-modes-label').textContent = t.statModes;
 
