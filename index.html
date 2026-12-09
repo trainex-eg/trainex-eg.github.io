@@ -794,8 +794,16 @@
                     <label id="pf-url-label" class="block font-bold text-slate-700 dark:text-slate-200 mb-1">الرابط الرسمي أو وسيلة التقديم *</label>
                     <input type="text" id="pf-url" required placeholder="https://example.com" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-[#2A1218] dark:text-white focus:outline-none focus:border-[#8B1E3F]">
                 </div>
+                <div>
+                    <label id="pf-email-label" class="block font-bold text-slate-700 dark:text-slate-200 mb-1">البريد الإلكتروني للتواصل *</label>
+                    <input type="email" id="pf-email" required dir="ltr" placeholder="name@example.com" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-[#2A1218] dark:text-white focus:outline-none focus:border-[#8B1E3F]">
+                </div>
+                <div>
+                    <label id="pf-phone-label" class="block font-bold text-slate-700 dark:text-slate-200 mb-1">رقم الهاتف للتواصل (اختياري)</label>
+                    <input type="tel" id="pf-phone" dir="ltr" placeholder="+20 1XX XXX XXXX" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-[#2A1218] dark:text-white focus:outline-none focus:border-[#8B1E3F]">
+                </div>
                 <button type="submit" id="pf-submit-btn" class="w-full bg-[#5E1229] hover:bg-[#8B1E3F] text-white font-extrabold py-3 rounded-xl shadow-sm transition-colors mt-2">
-                    إضافة الجهة وعرضها مباشرة في القسم
+                    إرسال الطلب للمراجعة
                 </button>
             </form>
         </div>
@@ -2050,8 +2058,16 @@
                 const mode = document.getElementById('pf-mode').value;
                 const desc = document.getElementById('pf-desc').value.trim();
                 const url = document.getElementById('pf-url').value.trim();
+                const email = document.getElementById('pf-email').value.trim();
+                const phone = document.getElementById('pf-phone').value.trim();
+                const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
                 const submitBtn = document.getElementById('pf-submit-btn');
                 let delivered = false;
+
+                if (!emailOk) {
+                    showToast(isEn ? 'Please enter a valid contact email address.' : 'من فضلك اكتب بريد إلكتروني صحيح للتواصل.');
+                    return;
+                }
 
                 if (submitBtn) {
                     submitBtn.disabled = true;
@@ -2069,6 +2085,9 @@
                             mode: mode,
                             description: desc,
                             apply_url: url,
+                            contact_email: email,
+                            contact_phone: phone || '—',
+                            _replyto: email,
                             _subject: 'Trainex — طلب إضافة جهة تدريبية',
                             _template: 'table',
                             _captcha: 'false'
@@ -2090,26 +2109,9 @@
                     return;
                 }
 
-                const newEntity = {
-                    id: Date.now(),
-                    name: name,
-                    nameEn: name,
-                    category: category,
-                    mode: mode,
-                    featured: pkg !== 'free',
-                    description: desc,
-                    descriptionEn: desc,
-                    apply: state.lang === 'en' ? 'Apply directly via the official partner link.' : 'التقديم المباشر عبر الرابط الرسمي للجهة الشريكة.',
-                    applyEn: 'Apply directly via the official partner link.',
-                    url: url.startsWith('http') ? url : ''
-                };
-
-                entities.unshift(newEntity);
-                updateTotalEntitiesCount();
                 e.target.reset();
                 document.getElementById('partner-modal').classList.add('hidden');
-                openCategory(category);
-                showToast(state.lang === 'en' ? 'Partner venue added and published!' : 'تمت إضافة الجهة وعرضها مباشرة في القسم بنجاح');
+                showToast(state.lang === 'en' ? 'Your request has been sent. The team will review the venue before it appears in the section.' : 'تم إرسال طلبك بنجاح. الفريق هيراجع الجهة قبل ما تظهر في القسم.');
             });
 
             // شريط تقدم التمرير
