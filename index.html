@@ -286,7 +286,7 @@
                             </span>
                             <span class="inline-flex items-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full bg-[#E3C16F]"></span>
-                                <span><strong id="total-entities-badge" class="text-[#2A1218] dark:text-white">81</strong> <span id="stat-entities-label">جهة ومنصة موثقة</span></span>
+                                <span><strong id="total-entities-badge" class="text-[#2A1218] dark:text-white"></strong> <span id="stat-entities-label">جهة ومنصة موثقة</span></span>
                             </span>
                             <span class="inline-flex items-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full bg-[#E8A93A]"></span>
@@ -1117,7 +1117,7 @@
                 }
             ];
 
-            // 2. قاعدة بيانات الجهات المعتمدة (81 جهة كاملة باللغتين)
+            // 2. قاعدة بيانات الجهات المعتمدة (بالعربية والإنجليزية)
             const entities = [
                 // === القسم 1: المكتبات والمعلومات والأرشيف (20 جهة) ===
                 { id: 101, name: 'مكتبة الجامعة البريطانية (BUE)', nameEn: 'British University in Egypt Library (BUE)', category: 'libraries', mode: 'حضوري', featured: false, description: 'تدريب ميداني عملي على النظم الآلية الحديثة للمكتبات الجامعية وخدمات المراجع.', descriptionEn: 'Hands-on field training on modern automated academic library systems and reference services.', apply: 'التنسيق المسبق مع إدارة المكتبة وتقديم خطاب ترشيح الكلية وصورة البطاقة والكارنيه بمقر المكتبة أو زيارة الموقع.', applyEn: 'Coordinate in advance with library management and submit faculty nomination letter, National ID, and Student ID.', url: 'https://www.bue.edu.eg' },
@@ -1502,6 +1502,7 @@
             function renderCategoriesGrid() {
                 const isEn = state.lang === 'en';
                 const t = i18n[state.lang];
+                updateTotalEntitiesCount();
 
                 categoriesGrid.innerHTML = categories.map((cat, index) => {
                     const count = entities.filter(e => e.category === cat.id).length;
