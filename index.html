@@ -2048,7 +2048,8 @@
             });
 
             // إضافة جهة تدريبية جديدة مباشرة
-            const PARTNER_ENDPOINT = 'https://formsubmit.co/ajax/rahmaelkasas004@gmail.com';
+            const PARTNER_ENDPOINT = 'https://api.web3forms.com/submit';
+            const PARTNER_ACCESS_KEY = '19c1ada0-763b-44fc-8f1f-638b7d293fe7';
             document.getElementById('partner-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const isEn = state.lang === 'en';
@@ -2079,18 +2080,18 @@
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                         body: JSON.stringify({
+                            access_key: PARTNER_ACCESS_KEY,
+                            subject: 'Trainex — طلب إضافة جهة تدريبية',
+                            from_name: 'Trainex',
                             org_name: name,
                             package: pkg,
                             category: category,
                             mode: mode,
                             description: desc,
                             apply_url: url,
+                            email: email,
                             contact_email: email,
-                            contact_phone: phone || '—',
-                            _replyto: email,
-                            _subject: 'Trainex — طلب إضافة جهة تدريبية',
-                            _template: 'table',
-                            _captcha: 'false'
+                            contact_phone: phone || '—'
                         })
                     });
                     const result = await response.json().catch(() => ({}));
